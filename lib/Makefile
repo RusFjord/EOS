@@ -1,19 +1,17 @@
 BUILD_DIR=../build
-CC=/usr/bin/gcc
-CC_FLAGS=-m32 -c
-LD=/usr/bin/ld
 RM=rm -f -r
+
+ifndef CC_FLAGS
+$(error Запускайте make из корня проекта)
+endif
 
 src = $(wildcard *.c)
 obj = $(src:.c=.o)
 
-object = $(addprefix $(BUILD_DIR)/,$(obj))
-
 all: $(obj)
 
 %.o: %.c
-	$(CC) -m32 -o $(addprefix $(BUILD_DIR)/, $@) -c $^
+	$(CC) $(CC_FLAGS) -o $(BUILD_DIR)/$@ $^
 
 clean:
 	${RM} *.o
-

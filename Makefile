@@ -1,6 +1,8 @@
 BUILD_DIR=./build
 CC=/usr/bin/gcc
-CC_FLAGS=-m32 -c
+CC_FLAGS=-m32 -c -ffreestanding -fno-pie -fno-stack-protector \
+         -mgeneral-regs-only -fno-asynchronous-unwind-tables -Wall -Wextra
+export CC CC_FLAGS
 ASM=/usr/bin/nasm
 ASM_FLAGS=-f elf32
 LD=/usr/bin/ld
