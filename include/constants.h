@@ -22,9 +22,9 @@
 #define SPACE_CHAR ' '
 
 /**
- * @brief Аттрибуты цвета для символа по умолчанию
+ * @brief Атрибут символа по умолчанию: светло-серый на чёрном
  */
-#define BACKGROUND_COLOR_DEFALT 0x07 
+#define DEFAULT_COLOR_ATTR 0x07
 
 /**
  * @brief Максимальное количество строк в текстовом режиме

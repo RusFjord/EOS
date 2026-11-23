@@ -14,13 +14,10 @@ void screen_init() {
 
 void clear_screen() {
 
-    uint8* video_memory = (uint8*)VIDEO_MEMORY_ADDRESS;
-	uint16 i = 0;
-	while(i < MAX_COLS * MAX_ROWS * 2) {
-		video_memory[i] = SPACE_CHAR;
-		video_memory[i+1] = BACKGROUND_COLOR_DEFALT; 		
-		i = i + 2;
-	}
+    volatile uint16* video_memory = (volatile uint16*)VIDEO_MEMORY_ADDRESS;
+	uint16 i;
+	for (i = 0; i < MAX_COLS * MAX_ROWS; i++)
+		video_memory[i] = (DEFAULT_COLOR_ATTR << 8) | SPACE_CHAR;
 }
 
 void init_cursor(uint8 cursor_start, uint8 cursor_end) {
