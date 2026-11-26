@@ -21,6 +21,9 @@ extern void screen_init();
 */
 extern void clear_screen();
 
+/** @brief Вывод символа в текущую позицию экрана */
+extern void putchar(char c);
+
 /** @fn set_cursor(uint8 row, uint8 col)
 * @brief Установка курсора
 * @param row Строка курсора

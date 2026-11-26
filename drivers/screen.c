@@ -5,11 +5,13 @@
 
 void init_cursor(uint8 cursor_start, uint8 cursor_end); 
 
+static uint8 cur_row;
+static uint8 cur_col;
+
 void screen_init() {
 
     clear_screen();
 	init_cursor(14, 15);
-    set_cursor(0, 0);
 }
 
 void clear_screen() {
@@ -18,6 +20,50 @@ void clear_screen() {
 	uint16 i;
 	for (i = 0; i < MAX_COLS * MAX_ROWS; i++)
 		video_memory[i] = (DEFAULT_COLOR_ATTR << 8) | SPACE_CHAR;
+
+	cur_row = 0;
+	cur_col = 0;
+	set_cursor(cur_row, cur_col);
+}
+
+void putchar(char c)
+{
+	volatile uint16 *video_memory = (volatile uint16 *)VIDEO_MEMORY_ADDRESS;
+
+	switch (c) {
+	case '\n':
+		cur_col = 0;
+		cur_row++;
+		break;
+	case '\r':
+		cur_col = 0;
+		break;
+	case '\b':
+		if (cur_col > 0) {
+			cur_col--;
+			video_memory[cur_row * MAX_COLS + cur_col] =
+				(DEFAULT_COLOR_ATTR << 8) | SPACE_CHAR;
+		}
+		break;
+	case '\t':
+		cur_col = ((cur_col / 5) + 1) * 5;
+		break;
+	default:
+		video_memory[cur_row * MAX_COLS + cur_col] =
+			(DEFAULT_COLOR_ATTR << 8) | (uint8)c;
+		cur_col++;
+		break;
+	}
+
+	if (cur_col >= MAX_COLS) {
+		cur_col = 0;
+		cur_row++;
+	}
+	/* До реализации прокрутки продолжаем вывод с начала экрана. */
+	if (cur_row >= MAX_ROWS)
+		cur_row = 0;
+
+	set_cursor(cur_row, cur_col);
 }
 
 void init_cursor(uint8 cursor_start, uint8 cursor_end) {
