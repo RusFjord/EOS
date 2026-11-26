@@ -26,6 +26,20 @@ void clear_screen() {
 	set_cursor(cur_row, cur_col);
 }
 
+static void scroll(void)
+{
+	volatile uint16 *video_memory = (volatile uint16 *)VIDEO_MEMORY_ADDRESS;
+	uint16 i;
+
+	for (i = 0; i < (MAX_ROWS - 1) * MAX_COLS; i++)
+		video_memory[i] = video_memory[i + MAX_COLS];
+
+	for (; i < MAX_ROWS * MAX_COLS; i++)
+		video_memory[i] = (DEFAULT_COLOR_ATTR << 8) | SPACE_CHAR;
+
+	cur_row = MAX_ROWS - 1;
+}
+
 void putchar(char c)
 {
 	volatile uint16 *video_memory = (volatile uint16 *)VIDEO_MEMORY_ADDRESS;
@@ -59,9 +73,8 @@ void putchar(char c)
 		cur_col = 0;
 		cur_row++;
 	}
-	/* До реализации прокрутки продолжаем вывод с начала экрана. */
 	if (cur_row >= MAX_ROWS)
-		cur_row = 0;
+		scroll();
 
 	set_cursor(cur_row, cur_col);
 }
