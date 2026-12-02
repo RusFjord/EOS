@@ -40,7 +40,7 @@ static void scroll(void)
 	cur_row = MAX_ROWS - 1;
 }
 
-void putchar(char c)
+void screen_write_char(char c)
 {
 	volatile uint16 *video_memory = (volatile uint16 *)VIDEO_MEMORY_ADDRESS;
 
@@ -75,8 +75,17 @@ void putchar(char c)
 	}
 	if (cur_row >= MAX_ROWS)
 		scroll();
+}
 
+void screen_update_cursor(void)
+{
 	set_cursor(cur_row, cur_col);
+}
+
+void putchar(char c)
+{
+	screen_write_char(c);
+	screen_update_cursor();
 }
 
 void init_cursor(uint8 cursor_start, uint8 cursor_end) {

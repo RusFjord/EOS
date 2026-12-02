@@ -24,6 +24,12 @@ extern void clear_screen();
 /** @brief Вывод символа в текущую позицию экрана */
 extern void putchar(char c);
 
+/** @brief Запись символа с отложенным обновлением аппаратного курсора */
+extern void screen_write_char(char c);
+
+/** @brief Перемещение аппаратного курсора в текущую позицию вывода */
+extern void screen_update_cursor(void);
+
 /** @fn set_cursor(uint8 row, uint8 col)
 * @brief Установка курсора
 * @param row Строка курсора
